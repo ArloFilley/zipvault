@@ -1,0 +1,37 @@
+{
+    "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+    "productName": "zipvault",
+    "version": "0.1.0",
+    "identifier": "com.zipvault.dev",
+    "build": {
+        "frontendDist": "../svelte/dist",
+        "devUrl": "http://localhost:5173",
+        "beforeDevCommand": "cd svelte && npm run dev",
+        "beforeBuildCommand": "cd svelte && npm run build"
+    },
+    "app": {
+        "withGlobalTauri": true,
+        "windows": [{
+            "label": "main",
+            "title": "zipvault",
+            "width": 1060,
+            "height": 700,
+            "minWidth": 760,
+            "minHeight": 500,
+            "fullscreen": false,
+            "resizable": true
+        }],
+        "security": { "csp": null }
+    },
+    "bundle": {
+        "active": true,
+        "targets": "all",
+        "icon": [
+            "icons/32x32.png",
+            "icons/128x128.png",
+            "icons/128x128@2x.png",
+            "icons/icon.icns",
+            "icons/icon.ico"
+        ]
+    }
+}
